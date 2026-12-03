@@ -1,40 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafd;
+  --foreground: #1f1f1f;
+  --surface: #ffffff;
+  --surface-variant: #f0f4f9;
+  --surface-container: #e9eef6;
+  --outline: #dadce0;
+  --outline-subtle: #e1e3e1;
+  --primary: #1a73e8;
+  --primary-hover: #1765cc;
+  --primary-container: #c2e7ff;
+  --on-primary-container: #001d35;
+  --text-secondary: #444746;
+  --text-muted: #5f6368;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Google Sans", "Product Sans", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
-  background: #ffffff;
-  color: #0a0a0a;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Google Sans", "Product Sans", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Google Material 3 subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
+
+/* Ensure full-height receipt templates fit cleanly inside the paper sheet */
+.receipt-canvas > div.min-h-screen {
+  min-height: auto;
+  background-color: #ffffff;
+}
+
+/* Subtle interactive highlight for contentEditable elements inside receipt editors */
+.receipt-canvas [contenteditable="true"] {
+  border-radius: 4px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.receipt-canvas [contenteditable="true"]:hover {
+  background-color: rgba(26, 115, 232, 0.06);
+  outline: 1px dashed rgba(26, 115, 232, 0.35);
+  outline-offset: 2px;
+}
+
+.receipt-canvas [contenteditable="true"]:focus {
+  background-color: rgba(26, 115, 232, 0.09);
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
 }
 
 @media print {
   .no-print {
     display: none !important;
   }
-}
 
-@media print {
   body {
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  .receipt-editor-shell {
+    background: #ffffff !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+
+  .receipt-canvas {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .receipt-canvas [contenteditable="true"] {
+    outline: none !important;
+    background-color: transparent !important;
   }
 
   * {
